@@ -1,0 +1,645 @@
+:root {
+  --page: #f4f6f8;
+  --text: #17202a;
+  --quiet: #526170;
+  --line: #dce2e8;
+  --edge: #b9c4cf;
+  --blue: #1d4ed8;
+  --green: #1f7a46;
+  --app-height: 100dvh;
+  color-scheme: light;
+}
+
+* {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html,
+body {
+  margin: 0;
+  height: 100%;
+  background: var(--page);
+  color: var(--text);
+  font: 15px/21px 'Figtree Variable', Figtree, system-ui, -apple-system, sans-serif;
+  -webkit-text-size-adjust: 100%;
+  overscroll-behavior: none;
+}
+
+h1,
+h2,
+p {
+  margin: 0;
+}
+
+button,
+input {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+:focus-visible {
+  outline: 3px solid rgb(29 78 216 / 45%);
+  outline-offset: 2px;
+}
+
+.button {
+  flex: 1 1 auto;
+  height: 44px;
+  padding: 0 10px;
+  border: 1px solid var(--edge);
+  border-radius: 12px;
+  background: #fff;
+  font-size: 15px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.button:active {
+  filter: brightness(0.94);
+}
+.button.dark {
+  background: var(--text);
+  border-color: var(--text);
+  color: #fff;
+}
+.button.green {
+  background: var(--green);
+  border-color: var(--green);
+  color: #fff;
+}
+.button.blue {
+  background: var(--blue);
+  border-color: var(--blue);
+  color: #fff;
+}
+
+.link {
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--blue);
+  font-weight: 600;
+}
+
+/* ---------- game screen ---------- */
+
+/*
+ * One column, as wide as the board. The board takes 85% of the width it could have, to leave room
+ * for the chat, and less when a short screen or the keyboard would squeeze the chat.
+ * --bars is the height of everything else.
+ */
+.game {
+  --bars: 166px;
+  --chat: 112px;
+  --room: min(100vw, 560px, max(200px, calc(var(--app-height) - env(safe-area-inset-top) - var(--bars) - var(--chat))));
+  /* The three buttons need 276px side by side, so on the smallest phones the board shrinks less. */
+  --size: max(calc(0.85 * var(--room)), min(var(--room), 276px));
+  position: fixed;
+  inset: 0 0 auto;
+  height: var(--app-height);
+  width: max(var(--size), min(100vw, 276px));
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  padding-top: env(safe-area-inset-top);
+}
+.game header {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  height: 32px;
+  padding: 0;
+}
+.game h1 {
+  margin-right: auto;
+  font-size: 14px;
+  font-weight: 700;
+}
+.game header .link {
+  min-height: 32px;
+  font-size: 13px;
+}
+@media (min-width: 600px) {
+  .game {
+    --chat: 200px;
+  }
+}
+
+.game header .sound {
+  display: grid;
+  place-items: center end;
+  width: 32px;
+}
+.game header .sound[aria-pressed='false'] {
+  color: var(--quiet);
+}
+
+/* Accuracy, bar, accuracy: one row, all the same height. */
+.eval {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  height: 14px;
+  margin-bottom: 6px;
+  font-size: 11px;
+  line-height: 14px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  color: var(--quiet);
+}
+.eval-bar {
+  flex: 1;
+  height: 14px;
+  overflow: hidden;
+  border: 1px solid var(--edge);
+  border-radius: 4px;
+  background: #3a434d;
+}
+.eval-bar i {
+  display: block;
+  height: 100%;
+  background: #fff;
+  transition: width 400ms ease-out;
+}
+
+/* Taken pieces, as wide as the board and touching it. */
+.taken {
+  flex: none;
+  align-self: center;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  width: var(--size);
+  height: 23px;
+  padding: 0 6px;
+  background: #f5ead6;
+  border-bottom: 1px solid #000;
+  font-size: 12px;
+  line-height: 22px;
+}
+.taken strong {
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  color: var(--quiet);
+}
+.taken .ahead {
+  color: #1f6b3d;
+}
+.taken .behind {
+  color: #a61b1b;
+}
+.taken-side {
+  display: flex;
+}
+.taken-side:last-child {
+  justify-content: flex-end;
+}
+.taken img {
+  width: 16px;
+  height: 16px;
+}
+.taken .same {
+  margin-left: -10px;
+}
+
+.board {
+  position: relative;
+  flex: none;
+  align-self: center;
+  width: var(--size);
+  height: var(--size);
+  border: 4px solid #000;
+  display: grid;
+  grid-template: repeat(8, 1fr) / repeat(8, 1fr);
+  overflow: hidden;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+}
+.square {
+  position: relative;
+}
+.square.light {
+  background: #ecedd3;
+  color: #43602f;
+}
+.square.dark {
+  background: #739654;
+  color: #fff;
+}
+.square.light.lit {
+  background: #f6ee7e;
+}
+.square.dark.lit {
+  background: #c3cf45;
+}
+.square span {
+  position: absolute;
+  z-index: 1;
+  pointer-events: none;
+  font-size: 10px;
+  line-height: 1;
+  font-weight: 700;
+}
+.square.dark.lit span {
+  color: #43602f;
+}
+.rank {
+  top: 3px;
+  left: 3px;
+}
+.file {
+  right: 3px;
+  bottom: 3px;
+}
+.dot,
+.ring {
+  position: absolute;
+  border-radius: 50%;
+}
+.dot {
+  inset: 34%;
+  background: rgb(23 32 42 / 24%);
+}
+.ring {
+  inset: 4%;
+  border: 4px solid rgb(23 32 42 / 24%);
+}
+
+.piece {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 12.5%;
+  height: 12.5%;
+  pointer-events: none;
+}
+.piece.faded {
+  opacity: 0.5;
+}
+.piece.held {
+  z-index: 2;
+  scale: 1.25;
+}
+.piece.slide {
+  animation: slide 220ms ease-out;
+}
+@keyframes slide {
+  from {
+    transform: var(--from);
+  }
+}
+.arrows {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.chat {
+  position: relative;
+  flex: 1 1 0;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  padding: 5px 0;
+  font-size: 12px;
+  line-height: 16px;
+  /* A visible scroll bar would push the bubbles out of line with the board. */
+  scrollbar-width: none;
+}
+.chat::-webkit-scrollbar {
+  display: none;
+}
+.bubble {
+  flex: none;
+  max-width: 100%;
+  padding: 5px 11px;
+  border-radius: 14px;
+  overflow-wrap: anywhere;
+}
+.bubble.coach {
+  align-self: flex-start;
+  background: #fff;
+  border: 1px solid var(--line);
+  border-bottom-left-radius: 4px;
+}
+.bubble.rated {
+  align-self: stretch;
+}
+.bubble.me {
+  align-self: flex-end;
+  background: var(--blue);
+  color: #fff;
+  font-weight: 600;
+  border-bottom-right-radius: 4px;
+}
+.bubble.thinking {
+  color: var(--quiet);
+}
+.title {
+  display: block;
+  margin-bottom: 1px;
+  font-size: 13px;
+  font-weight: 700;
+}
+.title.blunder {
+  color: #a61b1b;
+}
+.title.mistake {
+  color: #b4400b;
+}
+.title.miss {
+  color: #7a5700;
+}
+.title.good {
+  color: #33694c;
+}
+.title.best {
+  color: #1f7a46;
+}
+.title.brilliant {
+  color: #0b6480;
+}
+.take-back {
+  display: block;
+  min-height: 26px;
+  margin-bottom: -4px;
+}
+
+.scale {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 4px;
+  margin-top: 4px;
+}
+.step {
+  text-align: center;
+  font-size: 10px;
+  line-height: 12px;
+  color: var(--quiet);
+}
+.step i {
+  display: block;
+  height: 3px;
+  margin: 2px 0 4px;
+  border-radius: 5px;
+  background: var(--bar);
+}
+.step.current {
+  color: var(--text);
+  font-weight: 700;
+}
+.step.current i {
+  height: 7px;
+  margin: 0 0 2px;
+}
+.step.blunder {
+  --bar: #a61b1b;
+}
+.step.mistake {
+  --bar: #d9560b;
+}
+.step.miss {
+  --bar: #e0a100;
+}
+.step.good {
+  --bar: #8db8a0;
+}
+.step.best {
+  --bar: #2e8b57;
+}
+.step.brilliant {
+  --bar: #0e7c9b;
+}
+
+.buttons {
+  flex: none;
+  display: flex;
+  gap: 5px;
+  padding: 5px;
+  background: #dfe9fb;
+  border-bottom: 1px solid var(--blue);
+}
+/* Three full labels have to fit side by side, even on the narrowest iPhone. */
+.buttons .button {
+  height: 36px;
+  min-width: 0;
+  padding: 0 2px;
+  font-size: 13px;
+  letter-spacing: -0.02em;
+}
+.move-box {
+  flex: none;
+  padding: 2px 0 calc(6px + env(safe-area-inset-bottom));
+}
+.keyboard .move-box {
+  padding-bottom: 6px;
+}
+.move-box input {
+  display: block;
+  width: 100%;
+  height: 38px;
+  padding: 0 14px;
+  border: 1px solid var(--edge);
+  border-radius: 20px;
+  background: #fff;
+  /* Under 16px, iPhone Safari zooms in when the box is tapped. The hint inside can be smaller. */
+  font-size: 16px;
+  text-overflow: ellipsis;
+}
+.move-box input::placeholder {
+  color: var(--quiet);
+  opacity: 1;
+  font-size: 13px;
+}
+
+/* ---------- new game screen ---------- */
+
+.new-game {
+  min-height: 100dvh;
+  max-width: 560px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+  padding: calc(20px + env(safe-area-inset-top)) 16px calc(12px + env(safe-area-inset-bottom));
+}
+.new-game h1 {
+  font-size: min(28px, 8vw);
+  line-height: 34px;
+  font-weight: 800;
+}
+.new-game h2 {
+  margin-bottom: 8px;
+  font-size: 15px;
+  font-weight: 600;
+}
+.choices {
+  display: grid;
+  gap: 8px;
+}
+.choices.four {
+  grid-template-columns: repeat(4, 1fr);
+}
+.choices.three {
+  grid-template-columns: repeat(3, 1fr);
+}
+.choices button {
+  height: 44px;
+  border: 1px solid var(--edge);
+  border-radius: 12px;
+  background: #fff;
+  font-weight: 600;
+}
+.choices button[aria-checked='true'] {
+  background: var(--text);
+  border-color: var(--text);
+  color: #fff;
+}
+.switches {
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+}
+.switches label {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 14px;
+  font-weight: 600;
+}
+.switches label + label {
+  border-top: 1px solid var(--line);
+}
+small {
+  display: block;
+  color: var(--quiet);
+  font-size: 13px;
+  line-height: 18px;
+  font-weight: 400;
+}
+.switches input {
+  appearance: none;
+  -webkit-appearance: none;
+  flex: none;
+  position: relative;
+  width: 50px;
+  height: 30px;
+  margin: 0;
+  border-radius: 15px;
+  background: #8593a1;
+  transition: background 150ms;
+}
+.switches input::after {
+  content: '';
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: #fff;
+  transition: translate 150ms;
+}
+.switches input:checked {
+  background: var(--blue);
+}
+.switches input:checked::after {
+  translate: 20px;
+}
+.start {
+  flex: none;
+  height: 52px;
+  font-size: 17px;
+}
+.credits-link {
+  align-self: flex-end;
+  min-height: 32px;
+  margin-top: -18px;
+  color: #6b7885;
+  font-size: 11px;
+  font-weight: 400;
+}
+
+/* ---------- sheets ---------- */
+
+.sheet {
+  width: 100%;
+  max-width: 560px;
+  margin: auto auto 0;
+  padding: 0;
+  border: 0;
+  border-radius: 18px 18px 0 0;
+  background: #fff;
+  color: inherit;
+}
+.sheet::backdrop {
+  background: rgb(23 32 42 / 45%);
+}
+.sheet-body {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 20px 16px calc(16px + env(safe-area-inset-bottom));
+}
+.sheet-body h2 {
+  font-size: 18px;
+}
+.sheet-body p {
+  margin-bottom: 4px;
+  color: var(--quiet);
+}
+.sheet-body .button {
+  flex: none;
+}
+.promotion {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+}
+.promotion button {
+  padding: 8px 0;
+  border: 1px solid var(--edge);
+  border-radius: 12px;
+  background: #fff;
+  font-weight: 600;
+}
+.promotion img {
+  display: block;
+  width: 52px;
+  margin: 0 auto 2px;
+}
+.credits {
+  margin: 0 0 4px;
+  padding: 0;
+  list-style: none;
+}
+.credits li {
+  padding: 8px 0;
+}
+.credits a {
+  color: var(--blue);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation: none !important;
+    transition: none !important;
+  }
+}
