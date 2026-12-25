@@ -21,6 +21,7 @@ const CREDITS = [
   ['Chess pieces by Colin M.L. Burnett (Cburnett)', 'GPLv2 or later', 'https://commons.wikimedia.org/wiki/Category:SVG_chess_pieces'],
   ['chess.js', 'BSD-2-Clause', 'https://github.com/jhlywa/chess.js'],
   ['Figtree font', 'SIL Open Font License', 'https://github.com/erikdkennedy/figtree'],
+  ['Playfair Display font', 'SIL Open Font License', 'https://github.com/clauseggers/Playfair-Display'],
   ['React', 'MIT', 'https://github.com/facebook/react'],
 ] as const
 
@@ -31,6 +32,14 @@ export function NewGame({ initial, onStart }: { initial: Settings; onStart: (s: 
 
   return (
     <main className="new-game">
+      <div className="brand">
+        <img src={`logo.svg`} alt="" />
+        <span>
+          Chess
+          <br />
+          Coach
+        </span>
+      </div>
       <h1>Play Chess with Coach</h1>
 
       <section>

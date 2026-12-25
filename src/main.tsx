@@ -1,4 +1,5 @@
 import '@fontsource-variable/figtree'
+import '@fontsource-variable/playfair-display'
 import { createRoot } from 'react-dom/client'
 import { App } from './App'
 import './styles.css'

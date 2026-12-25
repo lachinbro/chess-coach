@@ -476,13 +476,35 @@ button {
   margin: 0 auto;
   display: flex;
   flex-direction: column;
-  gap: 22px;
-  padding: calc(20px + env(safe-area-inset-top)) 16px calc(12px + env(safe-area-inset-bottom));
+  gap: 14px;
+  padding: calc(14px + env(safe-area-inset-top)) 16px calc(12px + env(safe-area-inset-bottom));
+}
+/*
+ * The logo, with the name in two lines beside it. Capitals in Figtree are 0.7em tall, so 30px text
+ * with 27px lines runs exactly 48px from the top of "Chess" to the foot of "Coach".
+ */
+.brand {
+  display: flex;
+  gap: 11px;
+  height: 48px;
+}
+.brand img {
+  height: 48px;
+}
+.brand span {
+  margin-top: -3px;
+  font-size: 30px;
+  line-height: 27px;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+  color: #000;
 }
 .new-game h1 {
-  font-size: min(28px, 8vw);
+  font-family: 'Playfair Display Variable', Georgia, serif;
+  font-size: min(29px, 8vw);
   line-height: 34px;
-  font-weight: 800;
+  font-weight: 600;
+  color: #1f6bff;
 }
 .new-game h2 {
   margin-bottom: 8px;
@@ -521,7 +543,7 @@ button {
   align-items: center;
   justify-content: space-between;
   gap: 12px;
-  padding: 10px 14px;
+  padding: 7px 14px;
   font-weight: 600;
 }
 .switches label + label {
@@ -565,13 +587,13 @@ small {
 }
 .start {
   flex: none;
-  height: 52px;
+  height: 48px;
   font-size: 17px;
 }
 .credits-link {
   align-self: flex-end;
   min-height: 32px;
-  margin-top: -18px;
+  margin-top: -12px;
   color: #6b7885;
   font-size: 11px;
   font-weight: 400;

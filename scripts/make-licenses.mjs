@@ -25,6 +25,7 @@ The files are unmodified copies from https://github.com/lichess-org/lila/tree/ma
   },
   { name: `chess.js ${version('chess.js')}`, note: read('node_modules/chess.js/LICENSE') },
   { name: `Figtree font ${version('@fontsource-variable/figtree')}`, note: read('node_modules/@fontsource-variable/figtree/LICENSE') },
+  { name: `Playfair Display font ${version('@fontsource-variable/playfair-display')}`, note: read('node_modules/@fontsource-variable/playfair-display/LICENSE') },
   { name: `React ${version('react')}, React DOM ${version('react-dom')}, Scheduler ${version('scheduler')}`, note: read('node_modules/react/LICENSE') },
 ]
 
@@ -43,6 +44,9 @@ by the Free Software Foundation.
 This program is distributed in the hope that it will be useful, but WITHOUT
 ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or
 FITNESS FOR A PARTICULAR PURPOSE. See the license for details.
+
+The logo (logo.svg, icon.svg and apple-touch-icon.png) is not covered by that
+license. Copyright (C) 2026 Lachin (lachinbro), all rights reserved.
 
 Source code: https://github.com/lachinbro/chess-coach
 

@@ -45,6 +45,8 @@ Copyright (C) 2026 Lachin (lachinbro)
 
 Chess Coach is free software under the [GNU General Public License, version 3](LICENSE). It comes with no warranty.
 
+**The logo is not covered by that license.** `public/logo.svg`, `public/icon.svg` and `public/apple-touch-icon.png` are Copyright (C) 2026 Lachin (lachinbro), all rights reserved. If you publish your own version of this app, please use a different logo.
+
 It includes these parts, each under its own license. The full texts and notices are in [`public/licenses.txt`](public/licenses.txt), which also ships with the app and is linked from its Credits panel.
 
 | Part | License |
@@ -53,6 +55,7 @@ It includes these parts, each under its own license. The full texts and notices 
 | Chess pieces by [Colin M.L. Burnett](https://en.wikipedia.org/wiki/User:Cburnett) (Cburnett), from [lichess](https://github.com/lichess-org/lila/tree/master/public/piece/cburnett), in `public/pieces` | GPLv2 or later |
 | [chess.js](https://github.com/jhlywa/chess.js) | BSD-2-Clause |
 | [Figtree](https://github.com/erikdkennedy/figtree) font | SIL Open Font License 1.1 |
+| [Playfair Display](https://github.com/clauseggers/Playfair-Display) font | SIL Open Font License 1.1 |
 | [React](https://github.com/facebook/react) | MIT |
 
 After changing a dependency, run `node scripts/make-licenses.mjs` to update the notices.
