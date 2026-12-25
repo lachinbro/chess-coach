@@ -21,6 +21,7 @@ const CREDITS = [
   ['Chess pieces by Colin M.L. Burnett (Cburnett)', 'GPLv2 or later', 'https://commons.wikimedia.org/wiki/Category:SVG_chess_pieces'],
   ['chess.js', 'BSD-2-Clause', 'https://github.com/jhlywa/chess.js'],
   ['Figtree font', 'SIL Open Font License', 'https://github.com/erikdkennedy/figtree'],
+  ['React', 'MIT', 'https://github.com/facebook/react'],
 ] as const
 
 export function NewGame({ initial, onStart }: { initial: Settings; onStart: (s: Settings) => void }) {
@@ -78,6 +79,16 @@ export function NewGame({ initial, onStart }: { initial: Settings; onStart: (s: 
 
       {credits && (
         <Sheet title="Credits" onClose={() => setCredits(false)}>
+          <p>
+            Chess Coach © 2026 Lachin (lachinbro). Free software under the GPL-3.0 license, with no warranty.{' '}
+            <a href="https://github.com/lachinbro/chess-coach" target="_blank" rel="noreferrer">
+              Source code
+            </a>
+            {' · '}
+            <a href={`${import.meta.env.BASE_URL}licenses.txt`} target="_blank" rel="noreferrer">
+              Full license texts
+            </a>
+          </p>
           <ul className="credits">
             {CREDITS.map(([name, license, url]) => (
               <li key={name}>

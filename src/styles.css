@@ -633,6 +633,7 @@ small {
 .credits li {
   padding: 8px 0;
 }
+.sheet-body p a,
 .credits a {
   color: var(--blue);
 }

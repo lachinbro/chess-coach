@@ -39,9 +39,20 @@ The move sound is made for this app by `scripts/make-move-sound.mjs`, so it need
 | `src/screens` | What you see |
 | `src/config.ts` | Every number worth tuning |
 
-## Credits and licenses
+## License
 
-- [Stockfish](https://github.com/official-stockfish/Stockfish) and [Stockfish.js](https://github.com/nmrugg/stockfish.js) 19.0.2: GPL-3.0. The unmodified engine files are in `public/engine`, with the license in `Copying.txt`. Their source code is at the links.
-- Chess pieces by Colin M.L. Burnett (Cburnett), from [lichess](https://github.com/lichess-org/lila/tree/master/public/piece/cburnett): GPLv2 or later
-- [chess.js](https://github.com/jhlywa/chess.js): BSD-2-Clause
-- [Figtree](https://github.com/erikdkennedy/figtree) font: SIL Open Font License
+Copyright (C) 2026 Lachin (lachinbro)
+
+Chess Coach is free software under the [GNU General Public License, version 3](LICENSE). It comes with no warranty.
+
+It includes these parts, each under its own license. The full texts and notices are in [`public/licenses.txt`](public/licenses.txt), which also ships with the app and is linked from its Credits panel.
+
+| Part | License |
+|---|---|
+| [Stockfish.js 19.0.2](https://github.com/nmrugg/stockfish.js/tree/v19.0.2), based on [Stockfish](https://github.com/official-stockfish/Stockfish), unmodified, in `public/engine` | GPL-3.0 |
+| Chess pieces by [Colin M.L. Burnett](https://en.wikipedia.org/wiki/User:Cburnett) (Cburnett), from [lichess](https://github.com/lichess-org/lila/tree/master/public/piece/cburnett), in `public/pieces` | GPLv2 or later |
+| [chess.js](https://github.com/jhlywa/chess.js) | BSD-2-Clause |
+| [Figtree](https://github.com/erikdkennedy/figtree) font | SIL Open Font License 1.1 |
+| [React](https://github.com/facebook/react) | MIT |
+
+After changing a dependency, run `node scripts/make-licenses.mjs` to update the notices.
